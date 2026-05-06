@@ -1,4 +1,4 @@
-﻿:root {
+:root {
   --bg: #070b16;
   --bg-soft: #0f162d;
   --panel: rgba(16, 25, 49, 0.72);
@@ -469,9 +469,10 @@ a {
   gap: 1rem;
 }
 
+/* ─── FIX 1: reduced gap between video and content samples ─── */
 .work-groups {
   display: grid;
-  gap: 2.2rem;
+  gap: 0.8rem;
 }
 
 .work-group {
@@ -482,11 +483,13 @@ a {
   border-radius: var(--radius-lg);
 }
 
+/* ─── FIX 2: remove inherited top/bottom padding on video group ─── */
 .work-group-video {
   background: transparent;
   border: 0;
   box-shadow: none;
   padding-inline: 0;
+  padding-block: 0;
 }
 
 .work-group-title {
@@ -722,7 +725,6 @@ a {
   margin: auto;
 }
 
-
 .client-logo.reveal.visible {
   opacity: 1;
   transform: translateX(0) scale(1);
@@ -732,15 +734,15 @@ a {
   transform: translateX(0) scale(1.08);
 }
 
-.clients-grid .client-logo:nth-child(1) { transition-delay: 0.00s; }
-.clients-grid .client-logo:nth-child(2) { transition-delay: 0.04s; }
-.clients-grid .client-logo:nth-child(3) { transition-delay: 0.08s; }
-.clients-grid .client-logo:nth-child(4) { transition-delay: 0.12s; }
-.clients-grid .client-logo:nth-child(5) { transition-delay: 0.16s; }
-.clients-grid .client-logo:nth-child(6) { transition-delay: 0.20s; }
-.clients-grid .client-logo:nth-child(7) { transition-delay: 0.24s; }
-.clients-grid .client-logo:nth-child(8) { transition-delay: 0.28s; }
-.clients-grid .client-logo:nth-child(9) { transition-delay: 0.32s; }
+.clients-grid .client-logo:nth-child(1)  { transition-delay: 0.00s; }
+.clients-grid .client-logo:nth-child(2)  { transition-delay: 0.04s; }
+.clients-grid .client-logo:nth-child(3)  { transition-delay: 0.08s; }
+.clients-grid .client-logo:nth-child(4)  { transition-delay: 0.12s; }
+.clients-grid .client-logo:nth-child(5)  { transition-delay: 0.16s; }
+.clients-grid .client-logo:nth-child(6)  { transition-delay: 0.20s; }
+.clients-grid .client-logo:nth-child(7)  { transition-delay: 0.24s; }
+.clients-grid .client-logo:nth-child(8)  { transition-delay: 0.28s; }
+.clients-grid .client-logo:nth-child(9)  { transition-delay: 0.32s; }
 .clients-grid .client-logo:nth-child(10) { transition-delay: 0.36s; }
 .clients-grid .client-logo:nth-child(11) { transition-delay: 0.40s; }
 .clients-grid .client-logo:nth-child(12) { transition-delay: 0.44s; }
@@ -850,6 +852,15 @@ a {
 .reveal.visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* ─── FIX 3: work-group containers always visible so cards inside
+   are never hidden by a parent with opacity:0 on mobile ─── */
+.work-group.reveal,
+.work-group.reveal.visible {
+  opacity: 1;
+  transform: none;
+  transition: none;
 }
 
 @media (max-width: 1100px) {
