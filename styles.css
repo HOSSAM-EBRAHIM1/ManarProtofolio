@@ -984,3 +984,42 @@ a {
     animation: none;
   }
 }
+/* Mobile compatibility fixes */
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.hero-blur {
+  pointer-events: none;
+}
+
+@supports not (overflow: clip) {
+  .hero {
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 640px) {
+
+  .site-header {
+    backdrop-filter: none;
+  }
+
+  .hero-grid,
+  .about-grid,
+  .contact-grid {
+    width: 100%;
+  }
+
+  .container {
+    width: 92%;
+  }
+
+}
